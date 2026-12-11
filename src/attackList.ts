@@ -1,1017 +1,679 @@
-function Absorb(){
-    this.pp = 20;
-    this.power = 20;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Acid() {
-    this.pp = 30;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Acid_Armor() {
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Agility() {
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 2;
-}  function Amnesia() {
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Aurora_Beam() {
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Barrage() {
-    this.pp = 20;
-    this.power = 15;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Barrier() {
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Bide() {
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Bide(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Bite(){
-    this.pp = 25;
-    this.power = 60;
-    this.accuracy = 1;
-    this.type = "Dark";
-    this.priority = 0;
-}  function Blizzard() {
-    this.pp = 5;
-    this.power = 120;
-    this.accuracy = 0.7;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Body_Slam() {
-    this.pp = 15;
-    this.power = 85;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Bone_Club() {
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Ground";
-    this.priority = 0;
-}  function Bonemerang() {
-    this.pp = 10;
-    this.power = 50;
-    this.accuracy = 0.9;
-    this.type = "Ground";
-    this.priority = 0;
-}  function Bubble() {
-    this.pp = 30;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Water";
-    this.priority = 0;
-}  function Bubble_Beam() {
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Water";
-    this.priority = 0;
-}  function Bug_Bite(){
-    this.pp = 20
-    this.power = 60
-    this.accuracy = 1
-    this.type = "Bug"
-    this.priority = 0
-}  function Clamp() {
-    this.pp = 10;
-    this.power = 35;
-    this.accuracy = 0.85;
-    this.type = "Water";
-    this.priority = 0;
-}  function Comet_Punch(){
-    this.pp = 15;
-    this.power = 18;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Confuse_Ray() {
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Ghost";
-    this.priority = 0;
-}  function Confusion() {
-    this.pp = 25;
-    this.power = 50;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Constrict() {
-    this.pp = 35;
-    this.power = 10;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Conversion() {
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Counter() {
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Crab_Hammer() {
-    this.pp = 10;
-    this.power = 100;
-    this.accuracy = 0.9;
-    this.type = "Water";
-    this.priority = 0;
-}  function Cut() {
-    this.pp = 30;
-    this.power = 50;
-    this.accuracy = 0.95;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Defense_Curl() {
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Dig() {
-    this.pp = 10;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Ground";
-    this.priority = 0;
-}  function Disable() {
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Dizzy_Punch() {
-    this.pp = 10;
-    this.power = 70;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Double_Edge(){
-    this.pp = 15;
-    this.power = 120;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Double_Kick() {
-    this.pp = 30;
-    this.power = 30;
-    this.accuracy = 1;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Double_Slap() {
-    this.pp = 10;
-    this.power = 15;
-    this.accuracy = 0.85;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Double_Team() {
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Dragon_Rage() {
-    this.pp = 10;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Dragon";
-    this.priority = 0;
-}  function Dream_Eater() {
-    this.pp = 15;
-    this.power = 100;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Drill_Peck() {
-    this.pp = 20;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Flying";
-    this.priority = 0;
-}  function Earthquake() {
-    this.pp = 10;
-    this.power = 100;
-    this.accuracy = 1;
-    this.type = "Ground";
-    this.priority = 0;
+export class MoveData {
+  readonly pp: number;
+  readonly power: number;
+  readonly accuracy: number;
+  readonly type: string;
+  readonly priority: number;
 
-}  function Egg_Bomb() {
-    this.pp = 10;
-    this.power = 100;
-    this.accuracy = 0.75;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Ember() {
-    this.pp = 25;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Fire";
-    this.priority = 0;
-}  function Explosion() {
-    this.pp = 5;
-    this.power = 250;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Fire_Blast(){
-    this.pp = 5;
-    this.power = 110;
-    this.accuracy = 0.85;
-    this.type = "Fire";
-    this.priority = 0;
-}  function Fire_Punch() {
-    this.pp = 15;
-    this.power = 75;
-    this.accuracy = 1;
-    this.type = "Fire";
-    this.priority = 0;
-}  function Fire_Spin(){
-    this.pp = 15;
-    this.power = 35;
-    this.accuracy = 0.85;
-    this.type = "Fire";
-    this.priority = 0;
-}  function Fissure(){
-    this.pp = 5;
-    this.power = 0;
-    this.accuracy = 0.3;
-    this.type = "Ground";
-    this.priority = 0;
-}  function Flame_Thrower(){
-    this.pp = 15;
-    this.power = 90;
-    this.accuracy = 1;
-    this.type = "Fire";
-    this.priority = 0;
-}  function Flash(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Fly(){
-    this.pp = 15;
-    this.power = 90;
-    this.accuracy = 0.95;
-    this.type = "Flying";
-    this.priority = 0;
-}  function Focus_Energy(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Fury_Attack(){
-    this.pp = 20;
-    this.power = 15;
-    this.accuracy = 0.85;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Fury_Swipes(){
-    this.pp = 15;
-    this.power = 18;
-    this.accuracy = 0.80;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Glare(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Growl(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Growth(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Guillotine(){
-    this.pp = 5;
-    this.power = 0;
-    this.accuracy = 0.3;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Gust(){
-    this.pp = 35;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Flying";
-    this.priority = 0;
-}  function Harden(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Haze(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Headbutt(){
-    this.pp = 15;
-    this.power = 70;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function High_Jump_Kick(){
-    this.pp = 10;
-    this.power = 130;
-    this.accuracy = 0.9;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Horn_Attack(){
-     this.pp = 25;
-     this.power = 65;
-     this.accuracy = 0.95;
-     this.type =  "Normal" ;
-     this.priority = 0;
-}  function Horn_Drill(){
-    this.pp = 5;
-    this.power = 0;
-    this.accuracy = 0.3;
-    this.type = "Normal";
-    this.priority = 0;
+  constructor(pp: number, power: number, accuracy: number, type: string, priority = 0) {
+    this.pp = pp;
+    this.power = power;
+    this.accuracy = accuracy;
+    this.type = type;
+    this.priority = priority;
+  }
+}
 
-}  function Hydro_Pump(){
-    this.pp = 5;
-    this.power = 110;
-    this.accuracy = 0.8;
-    this.type = "Water";
-    this.priority = 0;
-}  function Hyper_Beam(){
-    this.pp = 5;
-    this.power = 150;
-    this.accuracy = 0.9;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Hyper_Fang(){
-    this.pp = 15;
-    this.power = 80;
-    this.accuracy = 0.90;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Hypnosis(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 0.6;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Ice_Beam(){
-    this.pp = 10;
-    this.power = 90;
-    this.accuracy = 1;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Ice_Punch(){
-    this.pp = 15;
-    this.power = 75;
-    this.accuracy = 1;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Jump_Kick(){
-    this.pp = 10;
-    this.power = 100;
-    this.accuracy = 0.95;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Karate_Chop(){
-    this.pp = 25;
-    this.power = 50;
-    this.accuracy = 1;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Kinesis(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 0.80;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Leech_Life(){
-    this.pp = 15;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Bug";
-    this.priority = 0;
-}  function Leech_Seed(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Leer(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Lick(){
-    this.pp = 30;
-    this.power = 20;
-    this.accuracy = 1;
-    this.type = "Ghost";
-    this.priority = 0;
-}  function Light_Screen(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Lovely_Kiss() {
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 0.75;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Low_Kick(){
-    this.pp = 20;
-    this.power = 50;
-    this.accuracy = 1;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Meditate(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Mega_Drain(){
-    this.pp = 15;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Mega_Kick(){
-    this.pp = 5;
-    this.power = 120;
-    this.accuracy = 0.75;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Mega_Punch(){
-    this.pp = 20;
-    this.power = 80;
-    this.accuracy = 0.85;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Metronome(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Mimic() {
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Minimize(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Mirror_Move(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Flying";
-    this.priority = 0;
-}  function Mist(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Ice";
-    this.priority = 0;
-}  function Night_Shade(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Ghost";
-    this.priority = 0;
+// export class Absorb extends MoveData {
+//   constructor() { super(20, 20, 1, 'Grass', 0); }
+// }
 
-}  function Pay_Day(){
-    this.pp = 20;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-    
-}  function Peck(){
-    this.pp = 35;
-    this.power = 35;
-    this.accuracy = 1;
-    this.type = "Flying";
-    this.priority = 0;
-    
-}  function Petal_Dance(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Pin_Missle(){
-    this.pp = 20;
-    this.power = 25;
-    this.accuracy = 0.95;
-    this.type = "Bug";
-    this.priority = 0;
-}  function Poision_Gas(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 0.9;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Poison_Powder(){
-    this.pp = 35;
-    this.power = 0;
-    this.accuracy = 0.75;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Poison_Sting(){
-    this.pp = 35;
-    this.power = 15;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Pound(){
-    this.pp = 35;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Psybeam(){
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Psychic(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Psywave(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Quick_Attack() {
-    this.PP = 30
-    this.type = "Normal"
-    this.power = 40
-    this.accuracy = 1
-    this.priority = 1
-}
-  function Rage(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Razor_Leaf(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Razor_Wind(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Recover(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Reflect(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Rest(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Psychic";
-    this.priority = 0;
-}  function Roar(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
+// export class Acid extends MoveData {
+//   constructor() { super(30, 40, 1, 'Poison', 0); }
+// }
 
-}  function Rock_Slide(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Rock";
-    this.priority = 0;
-}  function Rock_Throw(){
-    this.pp = 15;
-    this.power = 50;
-    this.accuracy = 0.9;
-    this.type = "Rock";
-    this.priority = 0;
-}  function Rolling_Kick(){
-    this.pp = 15;
-    this.power = 60;
-    this.accuracy = 0.85;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Sand_Attack(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 0.85;
-    this.type = "Ground";
-    this.priority = 0;
-}  function Scratch(){
-    this.pp = 35;
-    this.power = 40;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Screech(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 0.85;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Seismic_Toss(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Self_Destruct(){
-    this.pp = 5;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Sharpen(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-    
-}  function Sing(){
-    this.pp = 15
-    this.power = 0
-    this.accuracy = 0.55
-    this.type = "Normal"
-    this.priority = 0
-}  function Skull_Bash(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Sky_Attack(){
-    this.pp = 5;
-    this.power = 140;
-    this.accuracy = 0.9;
-    this.type = "Flying";
-    this.priority = 0;
-}  function Slam(){
-    this.pp = 20;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Slash(){
-    this.pp = 20;
-    this.power = 70;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Sleep_Powder(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 0.75;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Sling(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Sludge(){
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Smog(){
-    this.pp = 20;
-    this.power = 20;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Smoke_Screen(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Soft_Boiled(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Solar_Beam(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Solar_Boom(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Spike_Cannon(){
-    this.pp = 15;
-    this.power = 20;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Splash(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-    
-}  function Spore(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 0.75;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Stomp(){
-    this.pp = 20;
-    this.power = 65;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Strength(){
-    this.pp = 15;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function String_Shot(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Bug";
-    this.priority = 0;
-    
-}  function Struggle(){
-    this.pp = 1;
-    this.power = 50;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Stun_Spore(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 0.75;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Submission(){
-    this.pp = 25;
-    this.power = 80;
-    this.accuracy = 0.8;
-    this.type = "Fighting";
-    this.priority = 0;
-}  function Substitute(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Super_Fang(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Super_Sonic(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 0.55;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Surf(){
-    this.pp = 15;
-    this.power = 90;
-    this.accuracy = 1;
-    this.type = "Water";
-    this.priority = 0;
-}  function Swift(){
-    this.pp = 20;
-    this.power = 60;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Swords_Dance(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Tackle() {
-    this.PP = 35
-    this.type = "Normal"
-    this.power = 50
-    this.accuracy = 1
+// export class Acid_Armor extends MoveData {
+//   constructor() { super(40, 0, 1, 'Poison', 0); }
+// }
+
+export class Agility extends MoveData {
+  constructor() { super(30, 0, 1, 'Normal', 2); }
 }
-  function Tail_Whip() {
-    this.PP = 30
-    this.type = "Normal"
-    this.power = 0
-    this.accuracy = 1
+
+// export class Amnesia extends MoveData {
+//   constructor() { super(20, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Aurora_Beam extends MoveData {
+//   constructor() { super(20, 65, 1, 'Ice', 0); }
+// }
+
+// export class Barrage extends MoveData {
+//   constructor() { super(20, 15, 1, 'Normal', 0); }
+// }
+
+// export class Barrier extends MoveData {
+//   constructor() { super(20, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Bide extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+export class Bite extends MoveData {
+  constructor() { super(25, 60, 1, 'Dark', 0); }
 }
-  function Take_Down(){
-    this.pp = 20;
-    this.power = 90;
-    this.accuracy = 0.85;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Teleport(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 0;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Thrash(){
-    this.pp = 20;
-    this.power = 120;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-    
-}  function Thunder(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Electric";
-    this.priority = 0;
-}  function Thunder_Bolt(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Electric";
-    this.priority = 0;
-}  function Thunder_Punch(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Electric";
-    this.priority = 0;
-}  function Thunder_Shock(){
-    this.pp = 30;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Electric";
-    this.priority = 0;
-}  function Thunder_Wave(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 0.9;
-    this.type = "Electric";
-    this.priority = 0;
-    
-}  function Toxic(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Poison";
-    this.priority = 0;
-}  function Transform(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Tri_Attack(){
-    this.pp = 10;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-    
-}  function Twineedle(){
-    this.pp = 20;
-    this.power = 25;
-    this.accuracy = 1;
-    this.type = "Bug";
-    this.priority = 0;
-}  function Vicegrip(){
-    this.pp = 30;
-    this.power = 55;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Vine_Whip(){
-    this.pp = 25;
-    this.power = 45;
-    this.accuracy = 1;
-    this.type = "Grass";
-    this.priority = 0;
-}  function Water_Gun() {
-    this.PP = 25
-    this.type = "Water"
-    this.power = 40
-    this.accuracy = 1
+
+// export class Blizzard extends MoveData {
+//   constructor() { super(5, 120, 0.7, 'Ice', 0); }
+// }
+
+// export class Body_Slam extends MoveData {
+//   constructor() { super(15, 85, 1, 'Normal', 0); }
+// }
+
+// export class Bone_Club extends MoveData {
+//   constructor() { super(20, 65, 1, 'Ground', 0); }
+// }
+
+// export class Bonemerang extends MoveData {
+//   constructor() { super(10, 50, 0.9, 'Ground', 0); }
+// }
+
+export class Bubble extends MoveData {
+  constructor() { super(30, 40, 1, 'Water', 0); }
 }
-  function Waterfall(){
-    this.pp = 15;
-    this.power = 80;
-    this.accuracy = 1;
-    this.type = "Water";
-    this.priority = 0;
-}  function Whirlwind(){
-    this.pp = 20;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  function Wing_Attack(){
-    this.pp = 35;
-    this.power = 60;
-    this.accuracy = 1;
-    this.type = "Flying";
-    this.priority = 0;
-    
-}  function Withdraw(){
-    this.pp = 40;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Water";
-    this.priority = 0;
-}  function Wrap(){
-    this.pp = 15;
-    this.power = 0;
-    this.accuracy = 1;
-    this.type = "Normal";
-    this.priority = 0;
-}  
+
+// export class Bubble_Beam extends MoveData {
+//   constructor() { super(20, 65, 1, 'Water', 0); }
+// }
+
+// export class Bug_Bite extends MoveData {
+//   constructor() { super(20, 60, 1, 'Bug', 0); }
+// }
+
+// export class Clamp extends MoveData {
+//   constructor() { super(10, 35, 0.85, 'Water', 0); }
+// }
+
+// export class Comet_Punch extends MoveData {
+//   constructor() { super(15, 18, 1, 'Normal', 0); }
+// }
+
+// export class Confuse_Ray extends MoveData {
+//   constructor() { super(10, 0, 1, 'Ghost', 0); }
+// }
+
+// export class Confusion extends MoveData {
+//   constructor() { super(25, 50, 1, 'Psychic', 0); }
+// }
+
+// export class Constrict extends MoveData {
+//   constructor() { super(35, 10, 1, 'Normal', 0); }
+// }
+
+// export class Conversion extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+// export class Counter extends MoveData {
+//   constructor() { super(20, 0, 1, 'Fighting', 0); }
+// }
+
+// export class Crab_Hammer extends MoveData {
+//   constructor() { super(10, 100, 0.9, 'Water', 0); }
+// }
+
+// export class Cut extends MoveData {
+//   constructor() { super(30, 50, 0.95, 'Normal', 0); }
+// }
+
+// export class Defense_Curl extends MoveData {
+//   constructor() { super(40, 0, 1, 'Normal', 0); }
+// }
+
+// export class Dig extends MoveData {
+//   constructor() { super(10, 80, 1, 'Ground', 0); }
+// }
+
+// export class Disable extends MoveData {
+//   constructor() { super(20, 0, 1, 'Normal', 0); }
+// }
+
+// export class Dizzy_Punch extends MoveData {
+//   constructor() { super(10, 70, 1, 'Normal', 0); }
+// }
+
+// export class Double_Edge extends MoveData {
+//   constructor() { super(15, 120, 1, 'Normal', 0); }
+// }
+
+// export class Double_Kick extends MoveData {
+//   constructor() { super(30, 30, 1, 'Fighting', 0); }
+// }
+
+// export class Double_Slap extends MoveData {
+//   constructor() { super(10, 15, 0.85, 'Normal', 0); }
+// }
+
+// export class Double_Team extends MoveData {
+//   constructor() { super(15, 0, 1, 'Normal', 0); }
+// }
+
+// export class Dragon_Rage extends MoveData {
+//   constructor() { super(10, 40, 1, 'Dragon', 0); }
+// }
+
+// export class Dream_Eater extends MoveData {
+//   constructor() { super(15, 100, 1, 'Psychic', 0); }
+// }
+
+// export class Drill_Peck extends MoveData {
+//   constructor() { super(20, 80, 1, 'Flying', 0); }
+// }
+
+// export class Earthquake extends MoveData {
+//   constructor() { super(10, 100, 1, 'Ground', 0); }
+// }
+
+// export class Egg_Bomb extends MoveData {
+//   constructor() { super(10, 100, 0.75, 'Normal', 0); }
+// }
+
+// export class Ember extends MoveData {
+//   constructor() { super(25, 40, 1, 'Fire', 0); }
+// }
+
+// export class Explosion extends MoveData {
+//   constructor() { super(5, 250, 1, 'Normal', 0); }
+// }
+
+// export class Fire_Blast extends MoveData {
+//   constructor() { super(5, 110, 0.85, 'Fire', 0); }
+// }
+
+// export class Fire_Punch extends MoveData {
+//   constructor() { super(15, 75, 1, 'Fire', 0); }
+// }
+
+// export class Fire_Spin extends MoveData {
+//   constructor() { super(15, 35, 0.85, 'Fire', 0); }
+// }
+
+// export class Fissure extends MoveData {
+//   constructor() { super(5, 0, 0.3, 'Ground', 0); }
+// }
+
+// export class Flamethrower extends MoveData {
+//   constructor() { super(15, 90, 1, 'Fire', 0); }
+// }
+
+// export class Flash extends MoveData {
+//   constructor() { super(20, 0, 1, 'Normal', 0); }
+// }
+
+// export class Fly extends MoveData {
+//   constructor() { super(15, 90, 0.95, 'Flying', 0); }
+// }
+
+export class Focus_Energy extends MoveData {
+  constructor() { super(30, 0, 1, 'Normal', 0); }
+}
+
+// export class Fury_Attack extends MoveData {
+//   constructor() { super(20, 15, 0.85, 'Normal', 0); }
+// }
+
+// export class Fury_Swipes extends MoveData {
+//   constructor() { super(15, 18, 0.8, 'Normal', 0); }
+// }
+
+// export class Glare extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+// export class Growl extends MoveData {
+//   constructor() { super(40, 0, 1, 'Normal', 0); }
+// }
+
+// export class Growth extends MoveData {
+//   constructor() { super(40, 0, 1, 'Normal', 0); }
+// }
+
+// export class Guillotine extends MoveData {
+//   constructor() { super(5, 0, 0.3, 'Normal', 0); }
+// }
+
+export class Gust extends MoveData {
+  constructor() { super(35, 40, 1, 'Flying', 0); }
+}
+
+// export class Harden extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+// export class Haze extends MoveData {
+//   constructor() { super(30, 0, 1, 'Ice', 0); }
+// }
+
+// export class Headbutt extends MoveData {
+//   constructor() { super(15, 70, 1, 'Normal', 0); }
+// }
+
+// export class High_Jump_Kick extends MoveData {
+//   constructor() { super(10, 130, 0.9, 'Fighting', 0); }
+// }
+
+// export class Horn_Attack extends MoveData {
+//   constructor() { super(25, 65, 0.95, 'Normal', 0); }
+// }
+
+// export class Horn_Drill extends MoveData {
+//   constructor() { super(5, 0, 0.3, 'Normal', 0); }
+// }
+
+export class Hydro_Pump extends MoveData {
+  constructor() { super(5, 110, 0.8, 'Water', 0); }
+}
+
+// export class Hyper_Beam extends MoveData {
+//   constructor() { super(5, 150, 0.9, 'Normal', 0); }
+// }
+
+export class Hyper_Fang extends MoveData {
+  constructor() { super(15, 80, 0.9, 'Normal', 0); }
+}
+
+// export class Hypnosis extends MoveData {
+//   constructor() { super(20, 0, 0.6, 'Psychic', 0); }
+// }
+
+// export class Ice_Beam extends MoveData {
+//   constructor() { super(10, 90, 1, 'Ice', 0); }
+// }
+
+// export class Ice_Punch extends MoveData {
+//   constructor() { super(15, 75, 1, 'Ice', 0); }
+// }
+
+// export class Jump_Kick extends MoveData {
+//   constructor() { super(10, 100, 0.95, 'Fighting', 0); }
+// }
+
+// export class Karate_Chop extends MoveData {
+//   constructor() { super(25, 50, 1, 'Fighting', 0); }
+// }
+
+// export class Kinesis extends MoveData {
+//   constructor() { super(15, 0, 0.8, 'Psychic', 0); }
+// }
+
+// export class Leech_Life extends MoveData {
+//   constructor() { super(15, 80, 1, 'Bug', 0); }
+// }
+
+// export class Leech_Seed extends MoveData {
+//   constructor() { super(10, 0, 1, 'Grass', 0); }
+// }
+
+// export class Leer extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+// export class Lick extends MoveData {
+//   constructor() { super(30, 20, 1, 'Ghost', 0); }
+// }
+
+// export class Light_Screen extends MoveData {
+//   constructor() { super(30, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Lovely_Kiss extends MoveData {
+//   constructor() { super(10, 0, 0.75, 'Normal', 0); }
+// }
+
+// export class Low_Kick extends MoveData {
+//   constructor() { super(20, 50, 1, 'Fighting', 0); }
+// }
+
+// export class Meditate extends MoveData {
+//   constructor() { super(40, 0, 1, 'Normal', 0); }
+// }
+
+// export class Mega_Drain extends MoveData {
+//   constructor() { super(15, 40, 1, 'Grass', 0); }
+// }
+
+// export class Mega_Kick extends MoveData {
+//   constructor() { super(5, 120, 0.75, 'Normal', 0); }
+// }
+
+// export class Mega_Punch extends MoveData {
+//   constructor() { super(20, 80, 0.85, 'Normal', 0); }
+// }
+
+// export class Metronome extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Mimic extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Minimize extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+export class Mirror_Move extends MoveData {
+  constructor() { super(20, 0, 1, 'Flying', 0); }
+}
+
+// export class Mist extends MoveData {
+//   constructor() { super(30, 0, 1, 'Ice', 0); }
+// }
+
+// export class Night_Shade extends MoveData {
+//   constructor() { super(15, 0, 1, 'Ghost', 0); }
+// }
+
+// export class Pay_Day extends MoveData {
+//   constructor() { super(20, 40, 1, 'Normal', 0); }
+// }
+
+// export class Peck extends MoveData {
+//   constructor() { super(35, 35, 1, 'Flying', 0); }
+// }
+
+// export class Petal_Dance extends MoveData {
+//   constructor() { super(10, 0, 1, 'Grass', 0); }
+// }
+
+// export class Pin_Missle extends MoveData {
+//   constructor() { super(20, 25, 0.95, 'Bug', 0); }
+// }
+
+// export class Poision_Gas extends MoveData {
+//   constructor() { super(40, 0, 0.9, 'Poison', 0); }
+// }
+
+// export class Poison_Powder extends MoveData {
+//   constructor() { super(35, 0, 0.75, 'Poison', 0); }
+// }
+
+// export class Poison_Sting extends MoveData {
+//   constructor() { super(35, 15, 1, 'Poison', 0); }
+// }
+
+// export class Pound extends MoveData {
+//   constructor() { super(35, 40, 1, 'Normal', 0); }
+// }
+
+// export class Psybeam extends MoveData {
+//   constructor() { super(20, 65, 1, 'Psychic', 0); }
+// }
+
+// export class Psychic extends MoveData {
+//   constructor() { super(10, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Psywave extends MoveData {
+//   constructor() { super(10, 0, 1, 'Psychic', 0); }
+// }
+
+export class Quick_Attack extends MoveData {
+  constructor() { super(30, 40, 1, 'Normal', 1); }
+}
+
+// export class Rage extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Razor_Leaf extends MoveData {
+//   constructor() { super(10, 0, 1, 'Grass', 0); }
+// }
+
+// export class Razor_Wind extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Recover extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Reflect extends MoveData {
+//   constructor() { super(20, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Rest extends MoveData {
+//   constructor() { super(10, 0, 1, 'Psychic', 0); }
+// }
+
+// export class Roar extends MoveData {
+//   constructor() { super(20, 0, 1, 'Normal', 0); }
+// }
+
+// export class Rock_Slide extends MoveData {
+//   constructor() { super(10, 0, 1, 'Rock', 0); }
+// }
+
+// export class Rock_Throw extends MoveData {
+//   constructor() { super(15, 50, 0.9, 'Rock', 0); }
+// }
+
+// export class Rolling_Kick extends MoveData {
+//   constructor() { super(15, 60, 0.85, 'Fighting', 0); }
+// }
+
+export class Sand_Attack extends MoveData {
+  constructor() { super(15, 0, 0.85, 'Ground', 0); }
+}
+
+// export class Scratch extends MoveData {
+//   constructor() { super(35, 40, 1, 'Normal', 0); }
+// }
+
+// export class Screech extends MoveData {
+//   constructor() { super(40, 0, 0.85, 'Normal', 0); }
+// }
+
+// export class Seismic_Toss extends MoveData {
+//   constructor() { super(20, 0, 1, 'Fighting', 0); }
+// }
+
+// export class Self_Destruct extends MoveData {
+//   constructor() { super(5, 0, 1, 'Normal', 0); }
+// }
+
+// export class Sharpen extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+// export class Sing extends MoveData {
+//   constructor() { super(15, 0, 0.55, 'Normal', 0); }
+// }
+
+export class Skull_Bash extends MoveData {
+  constructor() { super(10, 0, 1, 'Normal', 0); }
+}
+
+// export class Sky_Attack extends MoveData {
+//   constructor() { super(5, 140, 0.9, 'Flying', 0); }
+// }
+
+// export class Slam extends MoveData {
+//   constructor() { super(20, 80, 1, 'Normal', 0); }
+// }
+
+// export class Slash extends MoveData {
+//   constructor() { super(20, 70, 1, 'Normal', 0); }
+// }
+
+// export class Sleep_Powder extends MoveData {
+//   constructor() { super(15, 0, 0.75, 'Grass', 0); }
+// }
+
+// export class Sling extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Sludge extends MoveData {
+//   constructor() { super(20, 65, 1, 'Poison', 0); }
+// }
+
+// export class Smog extends MoveData {
+//   constructor() { super(20, 20, 1, 'Poison', 0); }
+// }
+
+// export class Smoke_Screen extends MoveData {
+//   constructor() { super(20, 0, 1, 'Normal', 0); }
+// }
+
+// export class Soft_Boiled extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Solar_Beam extends MoveData {
+//   constructor() { super(10, 0, 1, 'Grass', 0); }
+// }
+
+// export class Solar_Boom extends MoveData {
+//   constructor() { super(10, 0, 1, 'Grass', 0); }
+// }
+
+// export class Spike_Cannon extends MoveData {
+//   constructor() { super(15, 20, 1, 'Normal', 0); }
+// }
+
+// export class Splash extends MoveData {
+//   constructor() { super(40, 0, 1, 'Normal', 0); }
+// }
+
+// export class Spore extends MoveData {
+//   constructor() { super(15, 0, 0.75, 'Grass', 0); }
+// }
+
+// export class Stomp extends MoveData {
+//   constructor() { super(20, 65, 1, 'Normal', 0); }
+// }
+
+// export class Strength extends MoveData {
+//   constructor() { super(15, 80, 1, 'Normal', 0); }
+// }
+
+// export class String_Shot extends MoveData {
+//   constructor() { super(40, 0, 1, 'Bug', 0); }
+// }
+
+export class Struggle extends MoveData {
+  constructor() { super(1, 50, 1, 'Normal', 0); }
+}
+
+// export class Stun_Spore extends MoveData {
+//   constructor() { super(30, 0, 0.75, 'Grass', 0); }
+// }
+
+// export class Submission extends MoveData {
+//   constructor() { super(25, 80, 0.8, 'Fighting', 0); }
+// }
+
+// export class Substitute extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+export class Super_Fang extends MoveData {
+  constructor() { super(10, 0, 1, 'Normal', 0); }
+}
+
+// export class Super_Sonic extends MoveData {
+//   constructor() { super(20, 0, 0.55, 'Normal', 0); }
+// }
+
+// export class Surf extends MoveData {
+//   constructor() { super(15, 90, 1, 'Water', 0); }
+// }
+
+// export class Swift extends MoveData {
+//   constructor() { super(20, 60, 1, 'Normal', 0); }
+// }
+
+// export class Swords_Dance extends MoveData {
+//   constructor() { super(30, 0, 1, 'Normal', 0); }
+// }
+
+export class Tackle extends MoveData {
+  constructor() { super(35, 50, 1, 'Normal', 0); }
+}
+
+export class Tail_Whip extends MoveData {
+  constructor() { super(30, 0, 1, 'Normal', 0); }
+}
+
+// export class Take_Down extends MoveData {
+//   constructor() { super(20, 90, 0.85, 'Normal', 0); }
+// }
+
+// export class Teleport extends MoveData {
+//   constructor() { super(20, 0, 0, 'Normal', 0); }
+// }
+
+// export class Thrash extends MoveData {
+//   constructor() { super(20, 120, 1, 'Normal', 0); }
+// }
+
+// export class Thunder extends MoveData {
+//   constructor() { super(10, 0, 1, 'Electric', 0); }
+// }
+
+// export class Thunderbolt extends MoveData {
+//   constructor() { super(15, 0, 1, 'Electric', 0); }
+// }
+
+// export class Thunder_Punch extends MoveData {
+//   constructor() { super(15, 0, 1, 'Electric', 0); }
+// }
+
+// export class Thunder_Shock extends MoveData {
+//   constructor() { super(30, 0, 1, 'Electric', 0); }
+// }
+
+// export class Thunder_Wave extends MoveData {
+//   constructor() { super(20, 0, 0.9, 'Electric', 0); }
+// }
+
+// export class Toxic extends MoveData {
+//   constructor() { super(10, 0, 1, 'Poison', 0); }
+// }
+
+// export class Transform extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Tri_Attack extends MoveData {
+//   constructor() { super(10, 0, 1, 'Normal', 0); }
+// }
+
+// export class Twineedle extends MoveData {
+//   constructor() { super(20, 25, 1, 'Bug', 0); }
+// }
+
+// export class Vicegrip extends MoveData {
+//   constructor() { super(30, 55, 1, 'Normal', 0); }
+// }
+
+// export class Vine_Whip extends MoveData {
+//   constructor() { super(25, 45, 1, 'Grass', 0); }
+// }
+
+export class Water_Gun extends MoveData {
+  constructor() { super(25, 40, 1, 'Water', 0); }
+}
+
+// export class Waterfall extends MoveData {
+//   constructor() { super(15, 80, 1, 'Water', 0); }
+// }
+
+export class Whirlwind extends MoveData {
+  constructor() { super(20, 0, 1, 'Normal', 0); }
+}
+
+export class Wing_Attack extends MoveData {
+  constructor() { super(35, 60, 1, 'Flying', 0); }
+}
+
+export class Withdraw extends MoveData {
+  constructor() { super(40, 0, 1, 'Water', 0); }
+}
+
+// export class Wrap extends MoveData {
+//   constructor() { super(15, 0, 1, 'Normal', 0); }
+// }

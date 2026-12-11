@@ -1,8 +1,8 @@
 <html>
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>Kent Grigo - Pokemon</title>
-    <link rel="icon" type="image/svg" href="images/favicon.svg" />
+    <link rel="icon" type="image/svg" href="images/favicon.svg">
 
     <script src="src/settings.js"></script>
 
@@ -40,26 +40,26 @@
 
     <script type="text/javascript">
       function settingsUpdate() {
-        WIDTH = document.getElementById("width").value * TILE_SIZE;
-        HEIGHT = document.getElementById("height").value * TILE_SIZE;
-        GRAPHICS = document.getElementById("graphics").value;
-        canvas.width = WIDTH;
-        canvas.height = HEIGHT;
-        state = MODE;
+        width = document.getElementById("width").value * tileSize;
+        height = document.getElementById("height").value * tileSize;
+        graphics = document.getElementById("graphics").value;
+        canvas.width = width;
+        canvas.height = height;
+        state = mode;
       }
     </script>
   </head>
 
   <body style="background-color: black; margin: 0 auto;">
-    Width: &nbsp; <input type="text" id="width" value="23" /> <br />
-    Height:&nbsp; <input type="text" id="height" value="35" /> <br />
+    Width: &nbsp; <input type="text" id="width" value="23"> <br>
+    Height:&nbsp; <input type="text" id="height" value="35"> <br>
     Graphics:&nbsp;&nbsp;
     <select id="graphics">
       <option value="true">On</option>
       <option value="false">Off</option>
     </select>
-    <br />
-    <input type="button" value="Update" onclick="settingsUpdate()" /> <br />
-    <br />
+    <br>
+    <input type="button" value="Update" onclick="settingsUpdate()"> <br>
+    <br>
   </body>
 </html>

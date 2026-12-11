@@ -1,12 +1,47 @@
-var FPS = 60
-var TILE_SIZE = 60 // originally 20 
-var WIDTH = window.innerWidth	// Originally 10
-var HEIGHT = (window.innerHeight * .8)// Originally 9
-var MODE = "Roam" //"Battle"
-var GRAPHICS = "true"
+import { GameConfig, GameMode } from './main';
 
-// detect width of screen
-var screenWidth = window.innerWidth;
-var screenHeight = window.innerHeight;
-console.log("screenWidth: " + screenWidth);
-console.log("screenHeight: " + screenHeight);
+export interface ViewportDimensions {
+  screenWidth: number;
+  screenHeight: number;
+  canvasWidth: number;
+  canvasHeight: number;
+}
+
+export interface FullGameSettings extends GameConfig {
+  tileSize: number;
+  initialMode: GameMode;
+}
+
+export const defaultFps = 60;
+export const DefaultTileSize = 60; // originally 20
+export const initialGameMode: GameMode = 'Roam'; // 'Battle'
+export const DefaultGraphicsEnabled = true;
+
+export function getViewportDimensions(win: Window = window): ViewportDimensions {
+  const screenWidth = win.innerWidth;
+  const screenHeight = win.innerHeight;
+
+  return {
+    screenWidth,
+    screenHeight,
+    canvasWidth: screenWidth, // Originally 10
+    canvasHeight: Math.floor(screenHeight * 0.8), // Originally 9
+  };
+}
+
+export function createGameSettings(
+  overrides?: Partial<FullGameSettings>,
+  win: Window = window
+): FullGameSettings {
+  const { canvasWidth, canvasHeight } = getViewportDimensions(win);
+
+  return {
+    fps: defaultFps,
+    tileSize: DefaultTileSize,
+    width: canvasWidth,
+    height: canvasHeight,
+    initialMode: initialGameMode,
+    graphicsEnabled: DefaultGraphicsEnabled,
+    ...overrides,
+  };
+}

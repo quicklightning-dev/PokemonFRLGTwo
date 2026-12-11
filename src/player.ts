@@ -1,114 +1,234 @@
-function Player(x, y) {
-    this.x = x * TILE_SIZE
-    this.y = y * TILE_SIZE
-    this.width = 1 * TILE_SIZE
-    this.height = 1 * TILE_SIZE
+export type PlayerDirection = 0 | 1 | 2 | 3; // 0: up, 1: down, 2: left, 3: right
 
-    this.xOld = this.x
-    this.xNew = this.x
-    this.yOld = this.y
-    this.yNew = this.y
-    this.moveDelay = 250
-    this.lastMove = new Date()
-    this.justMoved = false
-
-    this.direction = 1         // down
-    var imgDir = "images/player/ash-"
-    var imgFormat = ".png"
-    this.img = new Image()
-    this.imgs = [new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image()]
-    this.imgMoves = [new Image(), new Image(), new Image(), new Image()]
-    this.imgs[0].src = imgDir + "up" + imgFormat
-    this.imgs[1].src = imgDir + "down" + imgFormat
-    this.imgs[2].src = imgDir + "left" + imgFormat
-    this.imgs[3].src = imgDir + "right" + imgFormat
-    this.imgs[4].src = imgDir + "up-move" + imgFormat
-    this.imgs[5].src = imgDir + "down-move" + imgFormat
-    this.imgs[6].src = imgDir + "left-move" + imgFormat
-    this.imgs[7].src = imgDir + "right-move" + imgFormat
-    this.img.src = this.imgs[this.direction].src
+export interface PlayerMap {
+  onGrass(x: number, y: number): boolean;
+  getEncounterRate(): number;
+  getPokemon(): unknown;
+  collision(
+    nextX: number,
+    nextY: number,
+    prevX: number,
+    prevY: number
+  ): [number, number];
 }
 
-Player.prototype.render = function () {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#0000FF"
-        context.fillRect(WIDTH / 2, HEIGHT / 2, this.width, this.height)
-    } else {
-        var dir = this.direction
-        if (this.halfRecentlyMoved()) dir += 4
-        this.img.src = this.imgs[dir].src
+export interface PlayerConfig {
+  tileSize?: number;
+  moveDelay?: number;
+  spriteBasePath?: string;
+}
 
-        context.drawImage(this.img, WIDTH / 2, HEIGHT / 2, this.width, this.height)
+export interface PlayerCallbacks {
+  onEncounterWildPokemon?: (wildPokemon: unknown) => void;
+  onSelect?: () => void;
+  onBack?: () => void;
+}
+
+export class Player {
+  x: number;
+  y: number;
+  readonly width: number;
+  readonly height: number;
+
+  xOld: number;
+  xNew: number;
+  yOld: number;
+  yNew: number;
+
+  readonly moveDelay: number;
+  lastMove = Date.now();
+  justMoved = false;
+
+  direction: PlayerDirection = 1; // down
+
+  private readonly tileSize: number;
+  private readonly img: HTMLImageElement;
+  private readonly imgs: HTMLImageElement[];
+  private readonly onEncounterWildPokemon?: (wildPokemon: unknown) => void;
+  private readonly onSelect?: () => void;
+  private readonly onBack?: () => void;
+
+  constructor(
+    tileX: number,
+    tileY: number,
+    config?: PlayerConfig,
+    callbacks?: PlayerCallbacks
+  ) {
+    this.tileSize = config?.tileSize ?? 16;
+    this.moveDelay = config?.moveDelay ?? 250;
+
+    this.x = tileX * this.tileSize;
+    this.y = tileY * this.tileSize;
+    this.width = this.tileSize;
+    this.height = this.tileSize;
+
+    this.xOld = this.x;
+    this.xNew = this.x;
+    this.yOld = this.y;
+    this.yNew = this.y;
+
+    this.onEncounterWildPokemon = callbacks?.onEncounterWildPokemon;
+    this.onSelect = callbacks?.onSelect;
+    this.onBack = callbacks?.onBack;
+
+    const imgDir = config?.spriteBasePath ?? 'images/player/ash-';
+    const imgFormat = '.png';
+
+    this.img = new Image();
+    this.imgs = [
+      new Image(),
+      new Image(),
+      new Image(),
+      new Image(),
+      new Image(),
+      new Image(),
+      new Image(),
+      new Image(),
+    ];
+
+    this.imgs[0].src = `${imgDir}up${imgFormat}`;
+    this.imgs[1].src = `${imgDir}down${imgFormat}`;
+    this.imgs[2].src = `${imgDir}left${imgFormat}`;
+    this.imgs[3].src = `${imgDir}right${imgFormat}`;
+    this.imgs[4].src = `${imgDir}up-move${imgFormat}`;
+    this.imgs[5].src = `${imgDir}down-move${imgFormat}`;
+    this.imgs[6].src = `${imgDir}left-move${imgFormat}`;
+    this.imgs[7].src = `${imgDir}right-move${imgFormat}`;
+
+    this.img.src = this.imgs[this.direction].src;
+  }
+
+  render(
+    context: CanvasRenderingContext2D | null,
+    canvasWidth: number,
+    canvasHeight: number,
+    graphicsEnabled = true
+  ): void {
+    if (!context) {
+      return;
     }
-}
 
-Player.prototype.update = function (map) {
+    const drawX = canvasWidth / 2;
+    const drawY = canvasHeight / 2;
+
+    if (!graphicsEnabled) {
+      context.fillStyle = '#0000FF';
+      context.fillRect(drawX, drawY, this.width, this.height);
+      return;
+    }
+
+    const spriteIndex = this.halfRecentlyMoved()
+      ? ((this.direction + 4) as 4 | 5 | 6 | 7)
+      : this.direction;
+    this.img.src = this.imgs[spriteIndex].src;
+
+    context.drawImage(this.img, drawX, drawY, this.width, this.height);
+  }
+
+  update(map: PlayerMap, keysDown: Record<number, boolean>): void {
     if (this.recentlyMoved()) {
-        this.moveFrom(this.xOld, this.yOld, this.xNew, this.yNew)
-        this.justMoved = true
-        return
-    } else if (this.justMoved) {
-        this.justMoved = false
-        this.x = this.xNew
-        this.y = this.yNew
-        if (map.onGrass(this.x, this.y)) {
-            var random = Math.random() * 256
-
-            if (random < map.getEncounterRate()) {
-                var pokemon = map.getPokemon()
-                MODE = "Battle"
-                battle = new Battle(pokemon1, pokemon)
-            }
-        }
+      this.moveFrom(this.xOld, this.yOld, this.xNew, this.yNew);
+      this.justMoved = true;
+      return;
     }
 
-    for (var key in keysDown) {
-        var value = Number(key)
-        if (value == 8) this.back()      // backspace
-        else if (value == 13) this.select()    // enter
-        else if (value == 37) this.moveLeft()  // left arrow
-        else if (value == 38) this.moveUp()    // up arrow
-        else if (value == 39) this.moveRight() // right arrow
-        else if (value == 40) this.moveDown()  // down arrow
+    if (this.justMoved) {
+      this.justMoved = false;
+      this.x = this.xNew;
+      this.y = this.yNew;
 
-        if (value == 8 || value == 13 || value == 37 || value == 38 || value == 39 || value == 40) {
-            break              // No multiple actions
+      if (map.onGrass(this.x, this.y)) {
+        const random = Math.random() * 256;
+        if (random < map.getEncounterRate()) {
+          const wildPokemon = map.getPokemon();
+          this.onEncounterWildPokemon?.(wildPokemon);
         }
+      }
     }
-}
 
-Player.prototype.recentlyMoved = function () { return (new Date() - this.lastMove) < this.moveDelay }
-Player.prototype.halfRecentlyMoved = function () { return (new Date() - this.lastMove) < this.moveDelay / 2 }
+    for (const key of Object.keys(keysDown)) {
+      const value = Number(key);
+      if (value === 8) this.back(); // backspace
+      else if (value === 13) this.select(); // enter
+      else if (value === 37) this.moveLeft(map); // left arrow
+      else if (value === 38) this.moveUp(map); // up arrow
+      else if (value === 39) this.moveRight(map); // right arrow
+      else if (value === 40) this.moveDown(map); // down arrow
 
-Player.prototype.back = function () { }
-Player.prototype.select = function () { }
+      if (
+        value === 8 ||
+        value === 13 ||
+        value === 37 ||
+        value === 38 ||
+        value === 39 ||
+        value === 40
+      ) {
+        break; // No multiple actions
+      }
+    }
+  }
 
-Player.prototype.moveLeft = function () { this.direction = 2; this.move(map, -1, 0) }
-Player.prototype.moveUp = function () { this.direction = 0; this.move(map, 0, -1) }
-Player.prototype.moveRight = function () { this.direction = 3; this.move(map, 1, 0) }
-Player.prototype.moveDown = function () { this.direction = 1; this.move(map, 0, 1) }
+  recentlyMoved(): boolean {
+    return Date.now() - this.lastMove < this.moveDelay;
+  }
 
-Player.prototype.moveFrom = function (xOld, yOld, xNew, yNew) {
-    var ratio = Math.min(1, (new Date() - this.lastMove) / this.moveDelay)
-    this.x = xOld + (xNew - xOld) * ratio
-    this.y = yOld + (yNew - yOld) * ratio
-}
+  halfRecentlyMoved(): boolean {
+    return Date.now() - this.lastMove < this.moveDelay / 2;
+  }
 
-Player.prototype.move = function (map, x, y) {
-    if (this.recentlyMoved()) return
+  back(): void {
+    this.onBack?.();
+  }
 
-    this.xOld = this.x
-    this.yOld = this.y
+  select(): void {
+    this.onSelect?.();
+  }
 
-    // this.x += x * TILE_SIZE
-    // this.y += y * TILE_SIZE
-    this.xNew += x * TILE_SIZE
-    this.yNew += y * TILE_SIZE
-    this.lastMove = new Date()
+  moveLeft(map: PlayerMap): void {
+    this.direction = 2;
+    this.move(map, -1, 0);
+  }
 
-    var pos = map.collision(this.xNew, this.yNew, this.xOld, this.yOld)
-    this.xNew = pos[0]
-    this.yNew = pos[1]
-    // this.x = pos[0]
-    // this.y = pos[1]
+  moveUp(map: PlayerMap): void {
+    this.direction = 0;
+    this.move(map, 0, -1);
+  }
+
+  moveRight(map: PlayerMap): void {
+    this.direction = 3;
+    this.move(map, 1, 0);
+  }
+
+  moveDown(map: PlayerMap): void {
+    this.direction = 1;
+    this.move(map, 0, 1);
+  }
+
+  moveFrom(xOld: number, yOld: number, xNew: number, yNew: number): void {
+    const ratio = Math.min(1, (Date.now() - this.lastMove) / this.moveDelay);
+    this.x = xOld + (xNew - xOld) * ratio;
+    this.y = yOld + (yNew - yOld) * ratio;
+  }
+
+  move(map: PlayerMap, deltaTilesX: number, deltaTilesY: number): void {
+    if (this.recentlyMoved()) {
+      return;
+    }
+
+    this.xOld = this.x;
+    this.yOld = this.y;
+
+    this.xNew += deltaTilesX * this.tileSize;
+    this.yNew += deltaTilesY * this.tileSize;
+    this.lastMove = Date.now();
+
+    const [nextX, nextY] = map.collision(
+      this.xNew,
+      this.yNew,
+      this.xOld,
+      this.yOld
+    );
+    this.xNew = nextX;
+    this.yNew = nextY;
+  }
 }

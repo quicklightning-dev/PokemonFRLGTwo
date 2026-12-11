@@ -1,23 +1,62 @@
-function Obstacle(x, y, width, height) {
-    this.x = x * TILE_SIZE
-    this.y = y * TILE_SIZE
-    this.width = width * TILE_SIZE
-    this.height = height * TILE_SIZE
+export interface ObstacleConfig {
+  tileSize?: number;
 }
 
-Obstacle.prototype.render = function (playerX, playerY) {
-    context.fillStyle = "#000000"
-    context.fillRect(this.x - playerX + WIDTH / 2, this.y - playerY + HEIGHT / 2, this.width, this.height)
+export interface ObstacleRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
 }
 
-Obstacle.prototype.update = function () {
-}
+export class Obstacle {
+  x: number;
+  y: number;
+  readonly width: number;
+  readonly height: number;
 
-Obstacle.prototype.collision = function (playerX, playerY) {
-    left = playerX < this.x
-    right = this.x + this.width - 1 < playerX
-    above = playerY < this.y
-    below = this.y + this.height - 1 < playerY
+  constructor(
+    tileX: number,
+    tileY: number,
+    tileWidth: number,
+    tileHeight: number,
+    config?: ObstacleConfig
+  ) {
+    const tileSize = config?.tileSize ?? 60;
 
-    return !(left || right || above || below)
+    this.x = tileX * tileSize;
+    this.y = tileY * tileSize;
+    this.width = tileWidth * tileSize;
+    this.height = tileHeight * tileSize;
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+  }: ObstacleRenderOptions): void {
+    if (!context) {
+      return;
+    }
+
+    const drawX = this.x - playerX + canvasWidth / 2;
+    const drawY = this.y - playerY + canvasHeight / 2;
+
+    context.fillStyle = '#000000';
+    context.fillRect(drawX, drawY, this.width, this.height);
+  }
+
+  update(): void {}
+
+  collision(playerX: number, playerY: number): boolean {
+    const left = playerX < this.x;
+    const right = this.x + this.width - 1 < playerX;
+    const above = playerY < this.y;
+    const below = this.y + this.height - 1 < playerY;
+
+    return !(left || right || above || below);
+  }
 }

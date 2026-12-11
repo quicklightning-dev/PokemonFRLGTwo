@@ -1,34 +1,90 @@
-function Grass(x, y, width, height) {
-    this.x = x * TILE_SIZE
-    this.y = y * TILE_SIZE
-    this.width = width * TILE_SIZE
-    this.height = height * TILE_SIZE
-
-    this.img = new Image()
-    this.img.src = "images/object/grass.png"
+export interface GrassConfig {
+  tileSize?: number;
+  spriteSrc?: string;
 }
 
-Grass.prototype.render = function (playerX, playerY) {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#84C9B6"
-        context.fillRect(this.x - playerX + WIDTH / 2, this.y - playerY + HEIGHT / 2, this.width, this.height)
-    } else {
-        for (var i = 0; i < this.width; i += TILE_SIZE) {
-            for (var j = 0; j < this.height; j += TILE_SIZE) {
-                context.drawImage(this.img, this.x - playerX + WIDTH / 2 + i, this.y - playerY + HEIGHT / 2 + j, TILE_SIZE, TILE_SIZE)
-            }
-        }
+export interface GrassRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  tileSize?: number;
+  graphicsEnabled?: boolean;
+}
+
+export class Grass {
+  x: number;
+  y: number;
+  readonly width: number;
+  readonly height: number;
+
+  private readonly tileSize: number;
+  private readonly img: HTMLImageElement;
+
+  constructor(
+    tileX: number,
+    tileY: number,
+    tileWidth: number,
+    tileHeight: number,
+    config?: GrassConfig
+  ) {
+    this.tileSize = config?.tileSize ?? 60;
+    this.x = tileX * this.tileSize;
+    this.y = tileY * this.tileSize;
+    this.width = tileWidth * this.tileSize;
+    this.height = tileHeight * this.tileSize;
+
+    this.img = new Image();
+    this.img.src = config?.spriteSrc ?? 'images/object/grass.png';
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+    tileSize,
+    graphicsEnabled = true,
+  }: GrassRenderOptions): void {
+    if (!context) {
+      return;
     }
-}
 
-Grass.prototype.update = function () {
-}
+    const baseX = this.x - playerX + canvasWidth / 2;
+    const baseY = this.y - playerY + canvasHeight / 2;
 
-Grass.prototype.collision = function (playerX, playerY) {
-    left = playerX < this.x
-    right = this.x + this.width - 1 < playerX
-    above = playerY < this.y
-    below = this.y + this.height - 1 < playerY
+    if (!graphicsEnabled) {
+      context.fillStyle = '#84C9B6';
+      context.fillRect(baseX, baseY, this.width, this.height);
+      return;
+    }
 
-    return !(left || right || above || below)
+    const activeTileSize = tileSize ?? this.tileSize;
+    const step = activeTileSize > 0 ? activeTileSize : 1;
+
+    for (let offsetX = 0; offsetX < this.width; offsetX += step) {
+      for (let offsetY = 0; offsetY < this.height; offsetY += step) {
+        context.drawImage(
+          this.img,
+          baseX + offsetX,
+          baseY + offsetY,
+          step,
+          step
+        );
+      }
+    }
+  }
+
+  update(): void {}
+
+  collision(playerX: number, playerY: number): boolean {
+    const left = playerX < this.x;
+    const right = this.x + this.width - 1 < playerX;
+    const above = playerY < this.y;
+    const below = this.y + this.height - 1 < playerY;
+
+    return !(left || right || above || below);
+  }
 }

@@ -1,81 +1,163 @@
-function Map(map) {
-    this.map = map
-    this.encounterRate = 50
+export interface MapEntity {
+  x: number;
+  y: number;
+  render(
+    context: CanvasRenderingContext2D | undefined,
+    playerX: number,
+    playerY: number
+  ): void;
+  collision(
+    playerX: number,
+    playerY: number,
+    prevPlayerX?: number,
+    prevPlayerY?: number
+  ): boolean | [number, number];
 }
 
-Map.prototype.render = function (playerX, playerY) {
-    for (var i = 0; i < this.map.houses.length; i++) {
-        this.map.houses[i].render(playerX, playerY)
-    }
-    for (var i = 0; i < this.map.grass.length; i++) {
-        this.map.grass[i].render(playerX, playerY)
-    }
-    for (var i = 0; i < this.map.obstacles.length; i++) {
-        this.map.obstacles[i].render(playerX, playerY)
-    }
-    for (var i = 0; i < this.map.ledges.length; i++) {
-        this.map.ledges[i].render(playerX, playerY)
-    }
+export interface ObstacleEntity {
+  x: number;
+  y: number;
+  collision(playerX: number, playerY: number): boolean;
+  render(
+    context: CanvasRenderingContext2D | undefined,
+    playerX: number,
+    playerY: number
+  ): void;
 }
 
-Map.prototype.update = function () {
+export interface MapObstacleWrapper {
+  obstacle: ObstacleEntity;
+  render(
+    context: CanvasRenderingContext2D | undefined,
+    playerX: number,
+    playerY: number
+  ): void;
 }
 
-Map.prototype.collision = function (playerX, playerY, prevPlayerX, prevPlayerY) {
-    for (var i = 0; i < this.map.houses.length; i++) {
-        house = this.map.houses[i]
-        if (house.collision(playerX, playerY)) return [prevPlayerX, prevPlayerY]
-    }
-    for (var i = 0; i < this.map.obstacles.length; i++) {
-        obstacle = this.map.obstacles[i]
-        if (obstacle.collision(playerX, playerY)) return [prevPlayerX, prevPlayerY]
-    }
-    for (var i = 0; i < this.map.ledges.length; i++) {
-        ledge = this.map.ledges[i]
-        var pos = ledge.collision(playerX, playerY, prevPlayerX, prevPlayerY)
-        if (pos[0] == prevPlayerX && pos[1] == prevPlayerY) return [prevPlayerX, prevPlayerY]
-        else if (pos[0] != playerX || pos[1] != playerY) return pos
-    }
-
-    return [playerX, playerY]
+export interface MapData {
+  houses: MapEntity[];
+  grass: MapEntity[];
+  obstacles: MapObstacleWrapper[];
+  ledges: MapEntity[];
 }
 
-Map.prototype.readSign = function () { }
+export type EncounterGenerator<TPokemon = unknown> = (level: number) => TPokemon;
 
-Map.prototype.onGrass = function (playerX, playerY) {
-    for (var i = 0; i < this.map.grass.length; i++) {
-        grass = this.map.grass[i]
-        if (grass.collision(playerX, playerY)) return true
+export class WorldMap<TPokemon = unknown> {
+  readonly map: MapData;
+  encounterRate = 50;
+
+  private readonly tileSize: number;
+  private readonly generateWildPokemon?: EncounterGenerator<TPokemon>;
+
+  constructor(
+    map: MapData,
+    options?: {
+      tileSize?: number;
+      encounterRate?: number;
+      generateWildPokemon?: EncounterGenerator<TPokemon>;
+    }
+  ) {
+    this.map = map;
+    this.tileSize = options?.tileSize ?? 16;
+    this.encounterRate = options?.encounterRate ?? 50;
+    this.generateWildPokemon = options?.generateWildPokemon;
+  }
+
+  render(
+    context: CanvasRenderingContext2D | undefined,
+    playerX: number,
+    playerY: number
+  ): void {
+    for (const house of this.map.houses) {
+      house.render(context, playerX, playerY);
+    }
+    for (const patch of this.map.grass) {
+      patch.render(context, playerX, playerY);
+    }
+    for (const item of this.map.obstacles) {
+      item.render(context, playerX, playerY);
+    }
+    for (const ledge of this.map.ledges) {
+      ledge.render(context, playerX, playerY);
+    }
+  }
+
+  update(): void {}
+
+  collision(
+    playerX: number,
+    playerY: number,
+    prevPlayerX: number,
+    prevPlayerY: number
+  ): [number, number] {
+    for (const house of this.map.houses) {
+      if (house.collision(playerX, playerY)) {
+        return [prevPlayerX, prevPlayerY];
+      }
     }
 
-    return false
-}
+    for (const item of this.map.obstacles) {
+      if (item.obstacle.collision(playerX, playerY)) {
+        return [prevPlayerX, prevPlayerY];
+      }
+    }
 
-Map.prototype.getEncounterRate = function () {
-    return this.encounterRate
-}
+    for (const ledge of this.map.ledges) {
+      const result = ledge.collision(playerX, playerY, prevPlayerX, prevPlayerY);
+      if (Array.isArray(result)) {
+        const [nextX, nextY] = result;
+        if (nextX === prevPlayerX && nextY === prevPlayerY) {
+          return [prevPlayerX, prevPlayerY];
+        }
+        if (nextX !== playerX || nextY !== playerY) {
+          return [nextX, nextY];
+        }
+      }
+    }
 
-Map.prototype.getPokemon = function () {
-    // randomLevel between 1 and 15
-    var randomLevel = Math.floor(Math.random() * 15) + 1
-    return randomPokemon(randomLevel);
-};
+    return [playerX, playerY];
+  }
 
-Map.prototype.offset = function (x, y) {
-    for (var i = 0; i < this.map.houses.length; i++) {
-        this.map.houses[i].x += x * TILE_SIZE
-        this.map.houses[i].y += y * TILE_SIZE
+  readSign(): void {}
+
+  onGrass(playerX: number, playerY: number): boolean {
+    for (const patch of this.map.grass) {
+      if (patch.collision(playerX, playerY)) {
+        return true;
+      }
     }
-    for (var i = 0; i < this.map.grass.length; i++) {
-        this.map.grass[i].x += x * TILE_SIZE
-        this.map.grass[i].y += y * TILE_SIZE
+    return false;
+  }
+
+  getEncounterRate(): number {
+    return this.encounterRate;
+  }
+
+  getPokemon(): TPokemon | undefined {
+    const randomLevel = Math.floor(Math.random() * 15) + 1;
+    return this.generateWildPokemon?.(randomLevel);
+  }
+
+  offset(x: number, y: number): void {
+    const deltaX = x * this.tileSize;
+    const deltaY = y * this.tileSize;
+
+    for (const house of this.map.houses) {
+      house.x += deltaX;
+      house.y += deltaY;
     }
-    for (var i = 0; i < this.map.obstacles.length; i++) {
-        this.map.obstacles[i].obstacle.x += x * TILE_SIZE
-        this.map.obstacles[i].obstacle.y += y * TILE_SIZE
+    for (const patch of this.map.grass) {
+      patch.x += deltaX;
+      patch.y += deltaY;
     }
-    for (var i = 0; i < this.map.ledges.length; i++) {
-        this.map.ledges[i].x += x * TILE_SIZE
-        this.map.ledges[i].y += y * TILE_SIZE
+    for (const item of this.map.obstacles) {
+      item.obstacle.x += deltaX;
+      item.obstacle.y += deltaY;
     }
+    for (const ledge of this.map.ledges) {
+      ledge.x += deltaX;
+      ledge.y += deltaY;
+    }
+  }
 }

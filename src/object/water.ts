@@ -1,22 +1,80 @@
-function Water(x, y, width, height) {
-    this.obstacle = new Obstacle(x, y, width, height)
-    this.img = new Image()
-    this.img.src = "images/object/water.png"
+export interface WaterObstacle {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  update(): void;
+  collision(playerX: number, playerY: number): boolean;
 }
 
-Water.prototype.render = function (playerX, playerY) {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#6666ff"
-        context.fillRect(this.obstacle.x - playerX + WIDTH / 2, this.obstacle.y - playerY + HEIGHT / 2, this.obstacle.width, this.obstacle.height)
-    } else {
-        context.drawImage(this.img, this.obstacle.x - playerX + WIDTH / 2, this.obstacle.y - playerY + HEIGHT / 2, this.obstacle.width, this.obstacle.height)
+export type WaterObstacleConstructor = new (
+  x: number,
+  y: number,
+  width: number,
+  height: number
+) => WaterObstacle;
+
+export interface WaterRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  graphicsEnabled?: boolean;
+}
+
+export class Water {
+  readonly obstacle: WaterObstacle;
+  private readonly img: HTMLImageElement;
+
+  constructor(
+    ObstacleClass: WaterObstacleConstructor,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    spriteSrc = 'images/object/water.png'
+  ) {
+    this.obstacle = new ObstacleClass(x, y, width, height);
+    this.img = new Image();
+    this.img.src = spriteSrc;
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+    graphicsEnabled = true,
+  }: WaterRenderOptions): void {
+    if (!context) {
+      return;
     }
-}
 
-Water.prototype.update = function () {
-    return this.obstacle.update()
-}
+    const drawX = this.obstacle.x - playerX + canvasWidth / 2;
+    const drawY = this.obstacle.y - playerY + canvasHeight / 2;
 
-Water.prototype.collision = function (playerX, playerY) {
-    return this.obstacle.collision(playerX, playerY)
+    if (!graphicsEnabled) {
+      context.fillStyle = '#6666ff';
+      context.fillRect(drawX, drawY, this.obstacle.width, this.obstacle.height);
+      return;
+    }
+
+    context.drawImage(
+      this.img,
+      drawX,
+      drawY,
+      this.obstacle.width,
+      this.obstacle.height
+    );
+  }
+
+  update(): void {
+    this.obstacle.update();
+  }
+
+  collision(playerX: number, playerY: number): boolean {
+    return this.obstacle.collision(playerX, playerY);
+  }
 }

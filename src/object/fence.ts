@@ -1,26 +1,87 @@
-function Fence(x, y, width, height) {
-    this.obstacle = new Obstacle(x, y, width, height)
-    this.img = new Image()
-    this.img.src = "images/object/fence.png"
+export interface FenceObstacle {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  update(): void;
+  collision(playerX: number, playerY: number): boolean;
 }
 
-Fence.prototype.render = function (playerX, playerY) {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#000000"
-        context.fillRect(this.obstacle.x - playerX + WIDTH / 2, this.obstacle.y - playerY + HEIGHT / 2, this.obstacle.width, this.obstacle.height)
-    } else {
-        for (var i = 0; i < this.obstacle.width; i += TILE_SIZE) {
-            for (var j = 0; j < this.obstacle.height; j += TILE_SIZE) {
-                context.drawImage(this.img, this.obstacle.x - playerX + WIDTH / 2 + i, this.obstacle.y - playerY + HEIGHT / 2 + j, TILE_SIZE, TILE_SIZE)
-            }
-        }
+export type FenceObstacleConstructor = new (
+  x: number,
+  y: number,
+  width: number,
+  height: number
+) => FenceObstacle;
+
+export interface FenceRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  tileSize?: number;
+  graphicsEnabled?: boolean;
+}
+
+export class Fence {
+  readonly obstacle: FenceObstacle;
+  private readonly img: HTMLImageElement;
+
+  constructor(
+    ObstacleClass: FenceObstacleConstructor,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    spriteSrc = 'images/object/fence.png'
+  ) {
+    this.obstacle = new ObstacleClass(x, y, width, height);
+    this.img = new Image();
+    this.img.src = spriteSrc;
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+    tileSize = 60,
+    graphicsEnabled = true,
+  }: FenceRenderOptions): void {
+    if (!context) {
+      return;
     }
-}
 
-Fence.prototype.update = function () {
-    return this.obstacle.update()
-}
+    const baseX = this.obstacle.x - playerX + canvasWidth / 2;
+    const baseY = this.obstacle.y - playerY + canvasHeight / 2;
 
-Fence.prototype.collision = function (playerX, playerY) {
-    return this.obstacle.collision(playerX, playerY)
+    if (!graphicsEnabled) {
+      context.fillStyle = '#000000';
+      context.fillRect(baseX, baseY, this.obstacle.width, this.obstacle.height);
+      return;
+    }
+
+    const step = tileSize > 0 ? tileSize : 1;
+    for (let offsetX = 0; offsetX < this.obstacle.width; offsetX += step) {
+      for (let offsetY = 0; offsetY < this.obstacle.height; offsetY += step) {
+        context.drawImage(
+          this.img,
+          baseX + offsetX,
+          baseY + offsetY,
+          step,
+          step
+        );
+      }
+    }
+  }
+
+  update(): void {
+    this.obstacle.update();
+  }
+
+  collision(playerX: number, playerY: number): boolean {
+    return this.obstacle.collision(playerX, playerY);
+  }
 }

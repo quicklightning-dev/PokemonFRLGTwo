@@ -1,42 +1,103 @@
-function House(x, y, width, height, doorX, doorY) {
+export interface HouseConfig {
+  tileSize?: number;
+  houseSpriteSrc?: string;
+  labSpriteSrc?: string;
+}
+
+export interface HouseRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  graphicsEnabled?: boolean;
+}
+
+export class House {
+  x: number;
+  y: number;
+  readonly width: number;
+  readonly height: number;
+
+  readonly doorX: number;
+  readonly doorY: number;
+  readonly doorWidth: number;
+  readonly doorHeight: number;
+
+  private readonly img: HTMLImageElement;
+
+  constructor(
+    tileX: number,
+    tileY: number,
+    tileWidth: number,
+    tileHeight: number,
+    doorTileX: number,
+    doorTileY: number,
+    config?: HouseConfig
+  ) {
+    const tileSize = config?.tileSize ?? 60;
+
     // House
-    this.x = x * TILE_SIZE
-    this.y = y * TILE_SIZE
-    this.width = width * TILE_SIZE
-    this.height = height * TILE_SIZE
+    this.x = tileX * tileSize;
+    this.y = tileY * tileSize;
+    this.width = tileWidth * tileSize;
+    this.height = tileHeight * tileSize;
+
     // Door
-    this.doorX = doorX * TILE_SIZE + this.x
-    this.doorY = doorY * TILE_SIZE + this.y
-    this.doorWidth = 1 * TILE_SIZE
-    this.doorHeight = 1 * TILE_SIZE
+    this.doorX = doorTileX * tileSize + this.x;
+    this.doorY = doorTileY * tileSize + this.y;
+    this.doorWidth = tileSize;
+    this.doorHeight = tileSize;
 
-    this.img = new Image()
-    this.img.src = "images/object/house.png"
-    if (this.width == 6 * TILE_SIZE && this.height == 4 * TILE_SIZE)
-        this.img.src = "images/object/prof-oaks-lab.png"
-}
+    const isLab =
+      this.width === 6 * tileSize && this.height === 4 * tileSize;
+    const defaultSprite = isLab
+      ? config?.labSpriteSrc ?? 'images/object/prof-oaks-lab.png'
+      : config?.houseSpriteSrc ?? 'images/object/house.png';
 
-House.prototype.render = function (playerX, playerY) {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#A73B00"
-        context.fillRect(this.x - playerX + WIDTH / 2, this.y - playerY + HEIGHT / 2, this.width, this.height)
-        context.fillStyle = "#FFFFFF"
-        context.fillRect(this.doorX - playerX + WIDTH / 2, this.doorY - playerY + HEIGHT / 2, this.doorWidth, this.doorHeight)
-    } else {
-        context.drawImage(this.img, this.x - playerX + WIDTH / 2, this.y - playerY + HEIGHT / 2, this.width, this.height)
+    this.img = new Image();
+    this.img.src = defaultSprite;
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+    graphicsEnabled = true,
+  }: HouseRenderOptions): void {
+    if (!context) {
+      return;
     }
-}
 
-House.prototype.update = function () {
-}
+    const houseDrawX = this.x - playerX + canvasWidth / 2;
+    const houseDrawY = this.y - playerY + canvasHeight / 2;
 
-House.prototype.collision = function (playerX, playerY) {
-    left = playerX < this.x
-    right = this.x + this.width - 1 < playerX
-    above = playerY < this.y
-    below = this.y + this.height - 1 < playerY
+    if (!graphicsEnabled) {
+      context.fillStyle = '#A73B00';
+      context.fillRect(houseDrawX, houseDrawY, this.width, this.height);
 
-    door = (playerX == this.doorX) && (playerY == this.doorY)
+      const doorDrawX = this.doorX - playerX + canvasWidth / 2;
+      const doorDrawY = this.doorY - playerY + canvasHeight / 2;
+      context.fillStyle = '#FFFFFF';
+      context.fillRect(doorDrawX, doorDrawY, this.doorWidth, this.doorHeight);
+      return;
+    }
 
-    return !(left || right || above || below || door)
+    context.drawImage(this.img, houseDrawX, houseDrawY, this.width, this.height);
+  }
+
+  update(): void {}
+
+  collision(playerX: number, playerY: number): boolean {
+    const left = playerX < this.x;
+    const right = this.x + this.width - 1 < playerX;
+    const above = playerY < this.y;
+    const below = this.y + this.height - 1 < playerY;
+
+    const door = playerX === this.doorX && playerY === this.doorY;
+
+    return !(left || right || above || below || door);
+  }
 }

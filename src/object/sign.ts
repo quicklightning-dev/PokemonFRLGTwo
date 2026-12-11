@@ -1,22 +1,76 @@
-function Sign(x, y, width, height) {
-    this.obstacle = new Obstacle(x, y, width, height)
-    this.img = new Image()
-    this.img.src = "images/object/sign.png"
+export interface SignObstacle {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  update(): void;
+  collision(playerX: number, playerY: number): boolean;
 }
 
-Sign.prototype.render = function (playerX, playerY) {
-    if (GRAPHICS === "false") {
-        context.fillStyle = "#000000"
-        context.fillRect(this.obstacle.x - playerX + WIDTH / 2, this.obstacle.y - playerY + HEIGHT / 2, this.obstacle.width, this.obstacle.height)
-    } else {
-        context.drawImage(this.img, this.obstacle.x - playerX + WIDTH / 2, this.obstacle.y - playerY + HEIGHT / 2, TILE_SIZE, TILE_SIZE)
+export type SignObstacleConstructor = new (
+  x: number,
+  y: number,
+  width: number,
+  height: number
+) => SignObstacle;
+
+export interface SignRenderOptions {
+  context: CanvasRenderingContext2D | null;
+  playerX: number;
+  playerY: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  tileSize?: number;
+  graphicsEnabled?: boolean;
+}
+
+export class Sign {
+  readonly obstacle: SignObstacle;
+  private readonly img: HTMLImageElement;
+
+  constructor(
+    ObstacleClass: SignObstacleConstructor,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    spriteSrc = 'images/object/sign.png'
+  ) {
+    this.obstacle = new ObstacleClass(x, y, width, height);
+    this.img = new Image();
+    this.img.src = spriteSrc;
+  }
+
+  render({
+    context,
+    playerX,
+    playerY,
+    canvasWidth,
+    canvasHeight,
+    tileSize = 60,
+    graphicsEnabled = true,
+  }: SignRenderOptions): void {
+    if (!context) {
+      return;
     }
-}
 
-Sign.prototype.update = function () {
-    return this.obstacle.update()
-}
+    const drawX = this.obstacle.x - playerX + canvasWidth / 2;
+    const drawY = this.obstacle.y - playerY + canvasHeight / 2;
 
-Sign.prototype.collision = function (playerX, playerY) {
-    return this.obstacle.collision(playerX, playerY)
+    if (!graphicsEnabled) {
+      context.fillStyle = '#000000';
+      context.fillRect(drawX, drawY, this.obstacle.width, this.obstacle.height);
+      return;
+    }
+
+    context.drawImage(this.img, drawX, drawY, tileSize, tileSize);
+  }
+
+  update(): void {
+    this.obstacle.update();
+  }
+
+  collision(playerX: number, playerY: number): boolean {
+    return this.obstacle.collision(playerX, playerY);
+  }
 }
