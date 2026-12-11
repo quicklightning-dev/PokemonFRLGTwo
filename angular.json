@@ -47,7 +47,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "images",
+                "output": "images"
               }
             ],
             "styles": ["src/material-theme.scss", "src/styles.css"]

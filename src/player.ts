@@ -47,6 +47,8 @@ export class Player {
   private readonly onEncounterWildPokemon?: (wildPokemon: unknown) => void;
   private readonly onSelect?: () => void;
   private readonly onBack?: () => void;
+  private currentSrc = '';
+  private lastFailedSrc = '';
 
   constructor(
     tileX: number,
@@ -71,31 +73,30 @@ export class Player {
     this.onSelect = callbacks?.onSelect;
     this.onBack = callbacks?.onBack;
 
-    const imgDir = config?.spriteBasePath ?? 'images/player/ash-';
+    const imgDir = config?.spriteBasePath ?? 'images/player/red-';
     const imgFormat = '.png';
 
     this.img = new Image();
-    this.imgs = [
-      new Image(),
-      new Image(),
-      new Image(),
-      new Image(),
-      new Image(),
-      new Image(),
-      new Image(),
-      new Image(),
-    ];
+    this.img.addEventListener('error', () => {
+      this.lastFailedSrc = this.img.src;
+    });
 
-    this.imgs[0].src = `${imgDir}up${imgFormat}`;
-    this.imgs[1].src = `${imgDir}down${imgFormat}`;
-    this.imgs[2].src = `${imgDir}left${imgFormat}`;
-    this.imgs[3].src = `${imgDir}right${imgFormat}`;
-    this.imgs[4].src = `${imgDir}up-move${imgFormat}`;
-    this.imgs[5].src = `${imgDir}down-move${imgFormat}`;
-    this.imgs[6].src = `${imgDir}left-move${imgFormat}`;
-    this.imgs[7].src = `${imgDir}right-move${imgFormat}`;
+    const directions = ['up', 'down', 'left', 'right', 'up-move', 'down-move', 'left-move', 'right-move'];
+    this.imgs = directions.map((suffix) => {
+      const sprite = new Image();
+      sprite.src = `${imgDir}${suffix}${imgFormat}`;
+      return sprite;
+    });
 
-    this.img.src = this.imgs[this.direction].src;
+    this.setSpriteSrc(this.imgs[this.direction].src);
+  }
+
+  private setSpriteSrc(nextSrc: string): void {
+    if (nextSrc === this.currentSrc || nextSrc === this.lastFailedSrc) {
+      return;
+    }
+    this.currentSrc = nextSrc;
+    this.img.src = nextSrc;
   }
 
   render(
@@ -120,9 +121,14 @@ export class Player {
     const spriteIndex = this.halfRecentlyMoved()
       ? ((this.direction + 4) as 4 | 5 | 6 | 7)
       : this.direction;
-    this.img.src = this.imgs[spriteIndex].src;
+    this.setSpriteSrc(this.imgs[spriteIndex].src);
 
-    context.drawImage(this.img, drawX, drawY, this.width, this.height);
+    if (this.img.complete && this.img.naturalWidth > 0) {
+      context.drawImage(this.img, drawX, drawY, this.width, this.height);
+    } else {
+      context.fillStyle = '#FF0000';
+      context.fillRect(drawX, drawY, this.width, this.height);
+    }
   }
 
   update(map: PlayerMap, keysDown: Record<number, boolean>): void {

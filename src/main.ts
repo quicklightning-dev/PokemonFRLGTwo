@@ -1,9 +1,368 @@
-import { Component } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { Battle } from './battle';
+import {
+  MapEntity,
+  MapObstacleWrapper,
+  ObstacleEntity,
+  WorldMap,
+} from './map';
+import { Map1, MapDataSource, OffsettableMapWrapper } from './map/map1';
+import { Player } from './player';
+
+const defaultTileSize = 16;
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div>
+      <label for="width">Width:</label>
+      <input
+        id="width"
+        type="text"
+        [value]="widthInput"
+        (input)="widthInput = $any($event.target).value"
+      />
+    </div>
+    <div>
+      <label for="height">Height:</label>
+      <input
+        id="height"
+        type="text"
+        [value]="heightInput"
+        (input)="heightInput = $any($event.target).value"
+      />
+    </div>
+    <div>
+      <label for="graphics">Graphics:</label>
+      <select
+        id="graphics"
+        [value]="graphicsInput"
+        (change)="graphicsInput = $any($event.target).value"
+      >
+        <option value="true">On</option>
+        <option value="false">Off</option>
+      </select>
+    </div>
+    <button type="button" (click)="settingsUpdate()">Update</button>
+    <div #gameContainer style="margin-top: 12px;"></div>
+  `,
+})
+export class AppComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('gameContainer', { static: true })
+  private gameContainer!: ElementRef<HTMLElement>;
+
+  widthInput = '23';
+  heightInput = '35';
+  graphicsInput = 'true';
+
+  private engine?: GameEngine;
+
+  ngAfterViewInit(): void {
+    this.createAndStartEngine();
+  }
+
+  ngOnDestroy(): void {
+    this.engine?.stop();
+  }
+
+  settingsUpdate(): void {
+    const tilesWide = Number(this.widthInput);
+    const tilesHigh = Number(this.heightInput);
+    const graphicsEnabled = this.graphicsInput === 'true';
+
+    if (
+      Number.isNaN(tilesWide) ||
+      Number.isNaN(tilesHigh) ||
+      tilesWide <= 0 ||
+      tilesHigh <= 0
+    ) {
+      return;
+    }
+
+    this.createAndStartEngine(
+      tilesWide * defaultTileSize,
+      tilesHigh * defaultTileSize,
+      graphicsEnabled
+    );
+  }
+
+  private createAndStartEngine(
+    width = Number(this.widthInput) * defaultTileSize,
+    height = Number(this.heightInput) * defaultTileSize,
+    graphicsEnabled = this.graphicsInput === 'true'
+  ): void {
+    this.engine?.stop();
+    this.gameContainer.nativeElement.innerHTML = '';
+
+  const rawMap1 = new Map1(
+      class implements OffsettableMapWrapper {
+        map: MapDataSource;
+        constructor(source: MapDataSource) {
+          this.map = source;
+        }
+        offset(tileOffsetX: number, tileOffsetY: number): void {
+          const deltaX = tileOffsetX * defaultTileSize;
+          const deltaY = tileOffsetY * defaultTileSize;
+
+          const shiftPosition = (item: unknown): void => {
+          const obj = item as {
+            x?: number;
+            y?: number;
+            obstacle?: { x?: number; y?: number };
+          };
+          const target = obj.obstacle ?? obj;
+          if (typeof target.x === 'number' && typeof target.y === 'number') {
+            target.x += deltaX;
+            target.y += deltaY;
+          }
+        };
+        
+        for (const l of this.map.ledges) {
+          l.x += deltaX;
+          l.y += deltaY;
+        }
+          for (const h of this.map.houses) {
+            h.x += deltaX;
+            h.y += deltaY;
+          }
+          for (const g of this.map.grass) {
+            g.x += deltaX;
+            g.y += deltaY;
+          }
+          for (const o of this.map.obstacles) {
+            shiftPosition(o);
+          }
+          for (const l of this.map.ledges) {
+            l.x += deltaX;
+            l.y += deltaY;
+          }
+        }
+      },
+      { tileSize: defaultTileSize }
+    );
+
+    const adaptedHouses: MapEntity[] = rawMap1.houses.map((house) => ({
+      get x() {
+        return house.x;
+      },
+      set x(v: number) {
+        house.x = v;
+      },
+      get y() {
+        return house.y;
+      },
+      set y(v: number) {
+        house.y = v;
+      },
+      render: (context, playerX, playerY) => {
+        house.render({
+          context: context ?? null,
+          playerX,
+          playerY,
+          canvasWidth: width,
+          canvasHeight: height,
+          graphicsEnabled,
+        });
+      },
+      collision: (playerX, playerY) => house.collision(playerX, playerY),
+    }));
+
+    const adaptedGrass: MapEntity[] = rawMap1.grass.map((patch) => ({
+      get x() {
+        return patch.x;
+      },
+      set x(v: number) {
+        patch.x = v;
+      },
+      get y() {
+        return patch.y;
+      },
+      set y(v: number) {
+        patch.y = v;
+      },
+      render: (context, playerX, playerY) => {
+        patch.render({
+          context: context ?? null,
+          playerX,
+          playerY,
+          canvasWidth: width,
+          canvasHeight: height,
+          tileSize: defaultTileSize,
+          graphicsEnabled,
+        });
+      },
+      collision: (playerX, playerY) => patch.collision(playerX, playerY),
+    }));
+
+    const adaptedObstacles: MapObstacleWrapper[] = rawMap1.obstacles.map(
+      (item) => {
+        const candidate = item as unknown as {
+          obstacle?: ObstacleEntity & {
+            render?: (opts: {
+              context: CanvasRenderingContext2D | null;
+              playerX: number;
+              playerY: number;
+              canvasWidth: number;
+              canvasHeight: number;
+              tileSize?: number;
+              graphicsEnabled?: boolean;
+            }) => void;
+          };
+          x: number;
+          y: number;
+          collision: (px: number, py: number) => boolean;
+          render?: (opts: {
+            context: CanvasRenderingContext2D | null;
+            playerX: number;
+            playerY: number;
+            canvasWidth: number;
+            canvasHeight: number;
+            tileSize?: number;
+            graphicsEnabled?: boolean;
+          }) => void;
+        };
+
+        const target = candidate.obstacle ?? candidate;
+        const obstacleEntity: ObstacleEntity = {
+          get x() {
+            return target.x;
+          },
+          set x(v: number) {
+            target.x = v;
+          },
+          get y() {
+            return target.y;
+          },
+          set y(v: number) {
+            target.y = v;
+          },
+          collision: (px, py) => target.collision(px, py),
+          render: (context, playerX, playerY) => {
+            candidate.render?.({
+              context: context ?? null,
+              playerX,
+              playerY,
+              canvasWidth: width,
+              canvasHeight: height,
+              tileSize: defaultTileSize,
+              graphicsEnabled,
+            });
+          },
+        };
+
+        return {
+          obstacle: obstacleEntity,
+          render: (context, playerX, playerY) => {
+            if (typeof candidate.render === 'function') {
+              candidate.render({
+                context: context ?? null,
+                playerX,
+                playerY,
+                canvasWidth: width,
+                canvasHeight: height,
+                tileSize: defaultTileSize,
+                graphicsEnabled,
+              });
+            } else if (typeof target.render === 'function') {
+              target.render({
+                context: context ?? null,
+                playerX,
+                playerY,
+                canvasWidth: width,
+                canvasHeight: height,
+              });
+            }
+          },
+        };
+      }
+    );
+
+    const adaptedLedges: MapEntity[] = rawMap1.ledges.map((ledge) => ({
+      get x() {
+        return ledge.x;
+      },
+      set x(v: number) {
+        ledge.x = v;
+      },
+      get y() {
+        return ledge.y;
+      },
+      set y(v: number) {
+        ledge.y = v;
+      },
+      render: (context, playerX, playerY) => {
+        ledge.render({
+          context: context ?? null,
+          playerX,
+          playerY,
+          canvasWidth: width,
+          canvasHeight: height,
+          tileSize: defaultTileSize,
+          graphicsEnabled,
+        });
+      },
+      collision: (playerX, playerY, prevPlayerX, prevPlayerY) =>
+        ledge.collision(
+          playerX,
+          playerY,
+          prevPlayerX ?? playerX,
+          prevPlayerY ?? playerY
+        ),
+    }));
+
+    const worldMap = new WorldMap(
+      {
+        houses: adaptedHouses,
+        grass: adaptedGrass,
+        obstacles: adaptedObstacles,
+        ledges: adaptedLedges,
+      },
+      { tileSize: defaultTileSize }
+    );
+
+    const rawPlayer = new Player(6, 6, { tileSize: defaultTileSize });
+
+    const playerAdapter: GamePlayer = {
+      get x() {
+        return rawPlayer.x;
+      },
+      set x(value: number) {
+        rawPlayer.x = value;
+      },
+      get y() {
+        return rawPlayer.y;
+      },
+      set y(value: number) {
+        rawPlayer.y = value;
+      },
+      update: (map, keysDown) => {
+        rawPlayer.update(map as unknown as PlayerMapLike, keysDown ?? {});
+      },
+      render: (context) => {
+        rawPlayer.render(context, width, height, graphicsEnabled);
+      },
+    };
+
+    this.engine = new GameEngine(
+      { width, height, graphicsEnabled },
+      { player: playerAdapter, map: worldMap }
+    );
+    this.engine.start(this.gameContainer.nativeElement);
+  }
+}
+
+type PlayerMapLike = Parameters<Player['update']>[0];
 
 @Component({
   selector: 'app-index',
-  templateUrl: './index.html',
+  template: ``,
 })
 export class IndexComponent {}
 
@@ -19,7 +378,7 @@ export interface GameConfig {
 export interface GamePlayer {
   x: number;
   y: number;
-  update(map: GameMap): void;
+  update(map: GameMap, keysDown?: Record<number, boolean>): void;
   render(context: CanvasRenderingContext2D): void;
 }
 
@@ -145,7 +504,7 @@ export class GameEngine {
   private update(): void {
     if (this.mode === 'Roam') {
       this.entities.map.update();
-      this.entities.player.update(this.entities.map);
+      this.entities.player.update(this.entities.map, this.keysDown);
     } else if (this.mode === 'Battle') {
       this.entities.battle?.update(this.keysDown);
     }
@@ -162,13 +521,8 @@ export class GameEngine {
     context.fillRect(0, 0, this.width, this.height);
 
     if (this.mode === 'Roam') {
-      if (!this.graphicsEnabled) {
-        this.entities.map.render(context, this.entities.player.x, this.entities.player.y);
-        this.entities.player.render(context);
-      } else {
-        this.entities.player.render(context);
-        this.entities.map.render(context, this.entities.player.x, this.entities.player.y);
-      }
+      this.entities.map.render(context, this.entities.player.x, this.entities.player.y);
+      this.entities.player.render(context);
     } else if (this.mode === 'Battle') {
       this.entities.battle?.render(this.canvas, context);
     }
@@ -179,3 +533,5 @@ export class GameEngine {
     return Boolean(elem.getContext && elem.getContext('2d'));
   }
 }
+
+bootstrapApplication(AppComponent).catch((err) => console.error(err));

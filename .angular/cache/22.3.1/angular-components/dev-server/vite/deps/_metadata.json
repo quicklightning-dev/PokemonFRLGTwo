@@ -1,0 +1,26 @@
+{
+  "hash": "4892a9e5",
+  "configHash": "72f18c42",
+  "lockfileHash": "1f093dba",
+  "browserHash": "5b9b6e8c",
+  "optimized": {
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "6ee5474d",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "f2969e73",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "core-DB6_DyKo": {
+      "file": "core-DB6_DyKo.js",
+      "isDynamicEntry": false
+    }
+  }
+}
