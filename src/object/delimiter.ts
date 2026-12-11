@@ -7,11 +7,16 @@ export interface DelimiterObstacle {
   collision(playerX: number, playerY: number): boolean;
 }
 
+export interface DelimiterTileConfig {
+  tileSize?: number;
+}
+
 export type DelimiterObstacleConstructor = new (
   x: number,
   y: number,
   width: number,
-  height: number
+  height: number,
+  config?: DelimiterTileConfig
 ) => DelimiterObstacle;
 
 export interface DelimiterRenderOptions {
@@ -34,9 +39,11 @@ export class Delimiter {
     y: number,
     width: number,
     height: number,
-    spriteSrc = 'images/object/delimiter.png'
+    spriteSrc = 'images/object/delimiter.png',
+    config?: DelimiterTileConfig
   ) {
-    this.obstacle = new ObstacleClass(x, y, width, height);
+    const tileSize = config?.tileSize ?? 16;
+    this.obstacle = new ObstacleClass(x, y, width, height, { tileSize });
     this.img = new Image();
     this.img.src = spriteSrc;
   }
@@ -47,7 +54,7 @@ export class Delimiter {
     playerY,
     canvasWidth,
     canvasHeight,
-    tileSize = 60,
+    tileSize = 16,
     graphicsEnabled = true,
   }: DelimiterRenderOptions): void {
     if (!context) {

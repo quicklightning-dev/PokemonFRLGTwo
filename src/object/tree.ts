@@ -7,11 +7,16 @@ export interface TreeObstacle {
   collision(playerX: number, playerY: number): boolean;
 }
 
+export interface TreeTileConfig {
+  tileSize?: number;
+}
+
 export type TreeObstacleConstructor = new (
   x: number,
   y: number,
   width: number,
-  height: number
+  height: number,
+  config?: TreeTileConfig
 ) => TreeObstacle;
 
 export interface TreeRenderOptions {
@@ -34,9 +39,11 @@ export class Tree {
     y: number,
     width: number,
     height: number,
-    spriteSrc = 'images/object/tree.png'
+    spriteSrc = 'images/object/tree.png',
+    config?: TreeTileConfig
   ) {
-    this.obstacle = new ObstacleClass(x, y, width, height);
+    const tileSize = config?.tileSize ?? 16;
+    this.obstacle = new ObstacleClass(x, y, width, height, { tileSize });
     this.img = new Image();
     this.img.src = spriteSrc;
   }
@@ -47,7 +54,7 @@ export class Tree {
     playerY,
     canvasWidth,
     canvasHeight,
-    tileSize = 60,
+    tileSize = 16,
     graphicsEnabled = true,
   }: TreeRenderOptions): void {
     if (!context) {
