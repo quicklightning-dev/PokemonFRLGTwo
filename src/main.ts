@@ -6,7 +6,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Battle } from './battle';
+import { Attack } from './attack';
+import { Battle, BattlerPokemon } from './battle';
 import {
   MapEntity,
   MapObstacleWrapper,
@@ -15,8 +16,47 @@ import {
 } from './map';
 import { Map1, MapDataSource, OffsettableMapWrapper } from './map/map1';
 import { Player } from './player';
+import { Pokemon } from './pokemon';
 
 const defaultTileSize = 16;
+
+function loadSprite(src: string): HTMLImageElement {
+  const img = new Image();
+  img.src = src;
+  return img;
+}
+
+function createPokemonInstance(species: string, level: number): Pokemon {
+  const slug = species.toLowerCase();
+  const maxHealth = 20 + level * 3;
+  const attackStat = 10 + level * 2;
+  const defenseStat = 10 + level * 2;
+  const speedStat = 10 + level * 2;
+
+  return new Pokemon({
+    name: species,
+    types: ['Normal'],
+    level,
+    maxHealth,
+    hp: maxHealth,
+    attack: attackStat,
+    defense: defenseStat,
+    specialAttack: attackStat,
+    specialDefense: defenseStat,
+    speed: speedStat,
+    attack1: new Attack(),
+    imgFront: loadSprite(`images/pokemon/${slug}-front.png`),
+    imgBack: loadSprite(`images/pokemon/${slug}-back.png`),
+  });
+}
+
+const route1WildPool: readonly string[] = ['Pidgey', 'Rattata'];
+
+function generateRoute1WildPokemon(level: number): Pokemon {
+  const poolIndex = Math.floor(Math.random() * route1WildPool.length);
+  const species = route1WildPool[poolIndex] ?? 'Pidgey';
+  return createPokemonInstance(species, level);
+}
 
 @Component({
   selector: 'app-root',
@@ -101,7 +141,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.engine?.stop();
     this.gameContainer.nativeElement.innerHTML = '';
 
-  const rawMap1 = new Map1(
+    const rawMap1 = new Map1(
       class implements OffsettableMapWrapper {
         map: MapDataSource;
         constructor(source: MapDataSource) {
@@ -112,22 +152,18 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           const deltaY = tileOffsetY * defaultTileSize;
 
           const shiftPosition = (item: unknown): void => {
-          const obj = item as {
-            x?: number;
-            y?: number;
-            obstacle?: { x?: number; y?: number };
+            const obj = item as {
+              x?: number;
+              y?: number;
+              obstacle?: { x?: number; y?: number };
+            };
+            const target = obj.obstacle ?? obj;
+            if (typeof target.x === 'number' && typeof target.y === 'number') {
+              target.x += deltaX;
+              target.y += deltaY;
+            }
           };
-          const target = obj.obstacle ?? obj;
-          if (typeof target.x === 'number' && typeof target.y === 'number') {
-            target.x += deltaX;
-            target.y += deltaY;
-          }
-        };
-        
-        for (const l of this.map.ledges) {
-          l.x += deltaX;
-          l.y += deltaY;
-        }
+
           for (const h of this.map.houses) {
             h.x += deltaX;
             h.y += deltaY;
@@ -317,17 +353,41 @@ export class AppComponent implements AfterViewInit, OnDestroy {
         ),
     }));
 
-    const worldMap = new WorldMap(
+    const worldMap = new WorldMap<BattlerPokemon>(
       {
         houses: adaptedHouses,
         grass: adaptedGrass,
         obstacles: adaptedObstacles,
         ledges: adaptedLedges,
       },
-      { tileSize: defaultTileSize }
+      {
+        tileSize: defaultTileSize,
+        encounterRate: 50,
+        generateWildPokemon: generateRoute1WildPokemon,
+      }
     );
 
-    const rawPlayer = new Player(6, 6, { tileSize: defaultTileSize });
+    const playerPokemon = createPokemonInstance('Squirtle', 5);
+
+    const rawPlayer = new Player(
+      6,
+      6,
+      { tileSize: defaultTileSize },
+      {
+        onEncounterWildPokemon: (wildPokemon) => {
+          const enemy = wildPokemon as BattlerPokemon | undefined;
+          if (enemy) {
+            this.engine?.setBattle(
+              new Battle(playerPokemon, enemy, {
+                onExitBattle: () => {
+                  this.engine?.setBattle(undefined);
+                },
+              })
+            );
+          }
+        },
+      }
+    );
 
     const playerAdapter: GamePlayer = {
       get x() {
@@ -395,6 +455,18 @@ export interface GameEntities {
   player: GamePlayer;
   map: GameMap;
   battle?: Battle;
+}
+
+function syncBattlerRenderState(
+  battler: BattlerPokemon | undefined,
+  context: CanvasRenderingContext2D,
+  graphicsEnabled: boolean
+): void {
+  if (!battler || !(battler instanceof Pokemon)) {
+    return;
+  }
+  battler.context = context;
+  battler.graphicsEnabled = graphicsEnabled;
 }
 
 export class GameEngine {
@@ -524,6 +596,16 @@ export class GameEngine {
       this.entities.map.render(context, this.entities.player.x, this.entities.player.y);
       this.entities.player.render(context);
     } else if (this.mode === 'Battle') {
+      syncBattlerRenderState(
+        this.entities.battle?.pokemon1,
+        context,
+        this.graphicsEnabled
+      );
+      syncBattlerRenderState(
+        this.entities.battle?.pokemon2,
+        context,
+        this.graphicsEnabled
+      );
       this.entities.battle?.render(this.canvas, context);
     }
   }

@@ -47,7 +47,7 @@ export class Sign {
     playerY,
     canvasWidth,
     canvasHeight,
-    tileSize = 60,
+    tileSize = 16,
     graphicsEnabled = true,
   }: SignRenderOptions): void {
     if (!context) {

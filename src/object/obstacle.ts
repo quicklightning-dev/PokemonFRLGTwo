@@ -23,7 +23,7 @@ export class Obstacle {
     tileHeight: number,
     config?: ObstacleConfig
   ) {
-    const tileSize = config?.tileSize ?? 60;
+    const tileSize = config?.tileSize ?? 16;
 
     this.x = tileX * tileSize;
     this.y = tileY * tileSize;

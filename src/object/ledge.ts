@@ -29,7 +29,7 @@ export class Ledge {
     tileHeight: number,
     config?: LedgeConfig
   ) {
-    this.tileSize = config?.tileSize ?? 60;
+    this.tileSize = config?.tileSize ?? 16;
     this.x = tileX * this.tileSize;
     this.y = tileY * this.tileSize;
     this.width = tileWidth * this.tileSize;
